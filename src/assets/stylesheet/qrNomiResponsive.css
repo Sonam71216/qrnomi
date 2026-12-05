@@ -1,0 +1,57 @@
+@media (prefers-reduced-motion: reduce) {
+  .cust-collapse,
+  .cust-collapse-inner {
+    transition: none;
+  }
+}
+@media (max-width: 991px) {
+  .hero { padding:55px 40px; }
+  .generator-layout { grid-template-columns:1fr; }
+  .preview-panel { position:static; }
+  .qr-stage { max-width:500px; margin:auto; }
+}
+@media (max-width: 767px) {
+  p {  font-size: 14px;}
+  .hero { min-height:auto; padding:38px 0px; }
+  .hero h1 { letter-spacing:0.5px;  font-size: 32px; line-height: 40px;    }
+  .hero .fake-qr img { display: none;}
+  .btn-light, .qr-ghost-btn, .btn-danger{padding: 8px 20px;}
+  .sb-stats-section{padding:30px 0px;}
+  .sb-stats-section .card-area{background-color:transparent;}
+  .sb-stats-section .card-area .qrn-reveal{background-color:#e9190c; margin-bottom: 10px; border-radius: 15px;}
+  .sb-stats-section .card-area .qrn-reveal .sb-stat-card{border-right: none;}
+  .about-sec .left-side {    text-align: left;}
+  .pd-120 {padding: 30px 0px;}
+  .hero p{font-size: 16px;}
+  .eyebrow{font-weight:400;}
+.faq-answer-text{font-size: 14px;line-height: 1.5;}
+.faq-question-text {    font-size: 16px;}
+.faq-question-btn{padding:6px 4px;}
+    .section-heading h2{font-size: 32px; line-height: 35px; font-weight: 600;}
+    .about-sec .section-heading{padding: 10px;}
+    .features-section{padding: 30px 0px;}
+    .about-sec .ab-div { padding:20px; border: 1px solid #f1f1f1;  box-shadow: -1px 2px 2px #efefef;}
+    .feature-card h3{    font-size: 18px;}
+    .btn-danger{font-size: 14px;}
+    .about-sec .section-heading p { font-size: 14px;}
+    .about-sec .ab-div .ab-point p { font-size: 14px}
+    .about-sec .ab-div .ab-point h4 {font-size: 16px;}
+    .ab-icon img{width:40px;}
+    .generator-section {padding: 30px 0px 30px;}
+    .process-sec .pro-box { margin-bottom: 20px;}
+    .qr-scanner-page{padding:30px 0px;}
+  .form-grid { grid-template-columns:1fr; }
+  .qr-field.full, .checkbox-row.full { grid-column:auto; }
+  .form-panel, .preview-panel { padding:17px; }
+  .rating-tabs { grid-template-columns:1fr; }
+}
+@media (max-width: 560px) {
+  .hero-stats { gap:17px !important; }
+  .hero-stats strong { font-size:18px; }
+  .type-card { flex-basis:85px; min-height:82px; }
+  .type-label { font-size:11px; }
+}
+@media (max-width: 479px) {
+    .section-heading h2 {
+        font-size: 26px; letter-spacing: 0px;}
+      }

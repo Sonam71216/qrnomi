@@ -104,20 +104,23 @@ export const qrTypes = [
     label: "Rating",
     icon: ratingIcon,
     title: "Rating QR Code",
-    description: "Create a QR link for Google reviews or your custom rating page."
+    description: "Create a QR link for Google reviews or your custom rating page.",
+    className: "qr-type-disabled"
   },
   {
     id: "pdf",
     label: "PDF",
     icon: pdfIcon,
     title: "PDF QR Code",
-    description: "Share a publicly accessible PDF through a QR code."
+    description: "Share a publicly accessible PDF through a QR code.",
+    className: "qr-type-disabled"
   },
   {
     id: "image",
     label: "Image",
     icon: imageIcon,
     title: "Image QR Code",
-    description: "Share a publicly accessible image through a QR code."
+    description: "Share a publicly accessible image through a QR code.",
+    className: "qr-type-disabled"
   }
 ];

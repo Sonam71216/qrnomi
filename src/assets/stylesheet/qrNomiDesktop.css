@@ -864,6 +864,15 @@ background: #fff3f3;
   text-decoration: underline;
   color: var(--qrn-red-dark);
 }
+
+[data-qr-type="image"],
+[data-qr-type="pdf"],
+[data-qr-type="rating"] {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: not-allowed;
+  user-select: none;
+}
 /***************404-end*************/
 
 

@@ -869,7 +869,7 @@ background: #fff3f3;
 
 
 .feature-card p { margin:0; color:#777; line-height:1.65; }
-.qrn-footer {background-image: url('../src/assets/images/footer.jpg'); background-repeat: no-repeat; background-size: cover;
+.qrn-footer { background-repeat: no-repeat; background-size: cover;
   padding: 70px 0px; border-radius: 0px;}
 .qrn-footer {
   background-color: #fff8f8;

@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Logo from "../assets/images/qr-nomi.png";
+import FooterImg from "../assets/images/footer.jpg";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="qrn-footer">
+    <footer className="qrn-footer"  style={{ backgroundImage: `url(${FooterImg})` }}>
       <div className='container'>
         <div className="row gy-4 justify-content-between">
           <div className='col-lg-4 col-md-6'>

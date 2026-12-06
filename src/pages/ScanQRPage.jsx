@@ -4,7 +4,7 @@ import Process from "../components/ProcessScan";
 import FAQSection from "../components/FAQSection";
 import FeatureSection from "../components/FeatureSection";
 import usePageMeta from '../hooks/usePageMeta';
-
+import bannerImg from '../assets/images/banner.jpg';
 
 const SAMPLE_RESULTS = [
     {
@@ -179,7 +179,7 @@ function ScanQRPage() {
 
     return (
         <>
-        <section className="qr-scanner-page" id="scanQR">
+        <section className="qr-scanner-page" id="scanQR" style={{ backgroundImage: `url(${bannerImg})` }}>
             <div className="container">
                 <div class="section-heading text-center">
                     <span class="eyebrow">QR GENERATOR</span>

@@ -4,6 +4,7 @@ import QRForm from "../components/QRForm";
 import QRPreview from "../components/QRPreview";
 import QRCustomizer from "../components/QRCustomizer";
 import { qrTypes } from "../data/qrTypes";
+import bannerImg from '../assets/images/banner.jpg';
 import { createQRContent, validateQR } from "../utils/qrGenerator";
 import { defaultQrOptions } from "../utils/qrDefaults";
 import Process from "../components/Process";
@@ -115,7 +116,7 @@ function CreateQRPage() {
 
   return (
     <>
-    <section className="generator-section" id="generator">
+    <section className="generator-section" id="generator" style={{ backgroundImage: `url(${bannerImg})` }}>
       <div className="container">
         <div className="section-heading text-center">
           <span className="eyebrow">QR GENERATOR</span>

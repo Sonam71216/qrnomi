@@ -23,12 +23,5 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0"
   }
-},
-{
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
 }
+

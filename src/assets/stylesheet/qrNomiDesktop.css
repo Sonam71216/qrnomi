@@ -38,7 +38,7 @@ header.header{
 .qr-nav-button { border-color: #e9190c; color: var(--qr-red); border-radius: 50px; font-weight: 700; padding:10px 20px; }
 .qr-nav-button:hover { background: var(--qr-red); border-color: var(--qr-red); }
 .nav-logo{width:120px;}
-.hero, .qr-scanner-page, .generator-section {background-image: url('../assets/images/banner.jpg'); background-repeat: no-repeat; background-size: cover;
+.hero, .qr-scanner-page, .generator-section { background-repeat: no-repeat; background-size: cover;
   padding: 70px 0px; border-radius: 0px;}
 .eyebrow { display: inline-block; color: var(--qr-red); font-size: 14px; font-weight: 700; letter-spacing: 1.6px; }
 .hero h1 {margin: 0px 0 20px; font-size: clamp(42px,6vw,76px); line-height: .98; letter-spacing: -4px; }

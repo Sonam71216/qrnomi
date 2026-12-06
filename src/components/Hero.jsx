@@ -1,11 +1,12 @@
 import React from "react";
 import Banner from "../assets/images/banner01.png"
+import bannerImg from '../assets/images/banner.jpg';
 import { Link } from "react-router-dom";
 import ScrollSection from '../components/ScrollSection'; 
 
 function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" style={{ backgroundImage: `url(${bannerImg})` }}>
       <div className="container">
       <div className="row align-items-center g-5">
         <div className="col-lg-8">

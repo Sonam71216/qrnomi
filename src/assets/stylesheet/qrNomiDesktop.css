@@ -928,7 +928,7 @@ background: #fff3f3;
 }
 .qrn-footer-list li:before {
     position: absolute;
-    content: url('../src/assets/images/icons/check-icon.svg');
+    content: url('../assets/images/icons/check-icon.svg');
     top: 1px;
     left: 0;
     width: 16px;

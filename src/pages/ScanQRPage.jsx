@@ -9,9 +9,9 @@ import bannerImg from '../assets/images/banner.jpg';
 const SAMPLE_RESULTS = [
     {
         type: "Website URL",
-        value: "https://qrnomi.app",
+        value: "https://qrnomi.com",
         actionLabel: "Open Link",
-        href: "https://qrnomi.app"
+        href: "https://qrnomi.com"
     },
     {
         type: "Wi-Fi Network",

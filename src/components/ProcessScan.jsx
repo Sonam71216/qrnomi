@@ -35,7 +35,7 @@ function Process() {
                         </div>
                         <p>Step 3 </p>
                         <h4>View & Take Action</h4>
-                        <p>Instantly view the decoded link or content, and tap to open, copy, or take immediate action.</p>
+                        <p>Point your camera at the QR code in the frame, or let our scanner automatically detect and decode the uploaded image.</p>
                     </div>
                 </div>
             </div>

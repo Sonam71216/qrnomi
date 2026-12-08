@@ -20,7 +20,7 @@ function ImageForm({ formData, updateField }) {
 
   useEffect(() => {
     if (!formData.imageFile) {
-      setPreview("");getPublicUrl
+      setPreview("");
       return;
     }
 
@@ -63,31 +63,26 @@ function ImageForm({ formData, updateField }) {
     setUploading(true);
 
     try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const fileName = `${Date.now()}-${safeName}`;
-const filePath = `uploads/${fileName}`;
+      const filePath = `uploads/${fileName}`;
 
-const { error: uploadErr } = await supabase.storage
-  .from("qr-images")
-  .upload(filePath, file, {
-    contentType: file.type,
-    upsert: false,
-  });
+      const { error: uploadErr } = await supabase.storage
+        .from("qr-images")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false,
+        });
 
-if (uploadErr) {
-  throw uploadErr;
-}
-
-const brandedUrl = `https://qrnomi.com/img/${encodeURIComponent(fileName)}`;
-updateField("imageUrl", brandedUrl);
-
-      if (!urlData?.publicUrl) {
-        throw new Error("Missing public URL from Supabase storage.");
+      if (uploadErr) {
+        throw uploadErr;
       }
 
       if (!isMountedRef.current) return;
-      updateField("imageUrl", urlData.publicUrl);
-    } 
-    catch (err) {
+
+      const brandedUrl = `https://qrnomi.com/img/${encodeURIComponent(fileName)}`;
+      updateField("imageUrl", brandedUrl);
+    } catch (err) {
       console.error("Image upload failed:", err);
       if (!isMountedRef.current) return;
       setUploadError("An error occurred while uploading the image. Please try again.");

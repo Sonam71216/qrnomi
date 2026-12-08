@@ -25,7 +25,7 @@ function Process() {
                         <img src={Step2} alt="" /></div>
                         <p>Step 2 </p>
                         <h4>Point & Detect QR</h4>
-                       <p>Point your camera steadily at the QR code within the frame, or let our scanner automatically detect and decode the uploaded image.</p>
+                       <p>Point your camera at the QR code in the frame, or let the scanner detect and decode your image.</p>
                     </div>
                 </div>
                 <div className="col-md-4">
@@ -35,7 +35,7 @@ function Process() {
                         </div>
                         <p>Step 3 </p>
                         <h4>View & Take Action</h4>
-                        <p>Point your camera at the QR code in the frame, or let our scanner automatically detect and decode the uploaded image.</p>
+                        <p>Instantly view the decoded link or content, and tap to open, copy, or take immediate action.</p>
                     </div>
                 </div>
             </div>

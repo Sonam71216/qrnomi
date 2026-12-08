@@ -9,6 +9,14 @@ function ImageForm({ formData, updateField }) {
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const fileInputRef = useRef(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!formData.imageFile) {
@@ -39,18 +47,19 @@ function ImageForm({ formData, updateField }) {
     if (!file.type.startsWith("image/")) {
       updateField("imageFile", null);
       resetFileInput();
-      setUploadError("Please select  valid image file (PNG, JPG, WEBP)");
+      setUploadError("Please select a valid image file (PNG, JPG, WEBP).");
       return;
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
       updateField("imageFile", null);
       resetFileInput();
-      setUploadError("Image size should be less than 5 MB");
+      setUploadError("Image size should be less than 5 MB.");
       return;
     }
 
     updateField("imageFile", file);
+    updateField("imageUrl", "");
     setUploading(true);
 
     try {
@@ -73,14 +82,19 @@ function ImageForm({ formData, updateField }) {
         .getPublicUrl(filePath);
 
       if (!urlData?.publicUrl) {
-        throw new Error("Public URL generate nahi ho paya.");
+        throw new Error("Missing public URL from Supabase storage.");
       }
 
+      if (!isMountedRef.current) return;
       updateField("imageUrl", urlData.publicUrl);
     } catch (err) {
-      setUploadError(err?.message || "An error occurred while uploading the image.");
+      console.error("Image upload failed:", err);
+      if (!isMountedRef.current) return;
+      setUploadError("An error occurred while uploading the image. Please try again.");
     } finally {
-      setUploading(false);
+      if (isMountedRef.current) {
+        setUploading(false);
+      }
     }
   };
 
@@ -124,7 +138,7 @@ function ImageForm({ formData, updateField }) {
       </label>
 
       {uploading && (
-        <p className="field-help">Image cloud par upload ho rahi hai...</p>
+        <p className="field-help">Uploading image to cloud...</p>
       )}
 
       {uploadError && (

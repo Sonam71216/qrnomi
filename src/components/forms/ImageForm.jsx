@@ -20,7 +20,7 @@ function ImageForm({ formData, updateField }) {
 
   useEffect(() => {
     if (!formData.imageFile) {
-      setPreview("");
+      setPreview("");getPublicUrl
       return;
     }
 
@@ -63,31 +63,25 @@ function ImageForm({ formData, updateField }) {
     setUploading(true);
 
     try {
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const filePath = `uploads/${Date.now()}-${safeName}`;
+     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+const filePath = `uploads/${Date.now()}-${safeName}`;
 
-      const { error: uploadErr } = await supabase.storage
-        .from("qr-images")
-        .upload(filePath, file, {
-          contentType: file.type,
-          upsert: false,
-        });
+const { error: uploadErr } = await supabase.storage
+  .from("qr-images")
+  .upload(filePath, file, {
+    contentType: file.type,
+    upsert: false,
+  });
 
-      if (uploadErr) {
-        throw uploadErr;
-      }
+if (uploadErr) {
+  throw uploadErr;
+}
 
-      const { data: urlData } = supabase.storage
-        .from("qr-images")
-        .getPublicUrl(filePath);
-
-      if (!urlData?.publicUrl) {
-        throw new Error("Missing public URL from Supabase storage.");
-      }
-
-      if (!isMountedRef.current) return;
-      updateField("imageUrl", urlData.publicUrl);
-    } catch (err) {
+const { data: urlData } = supabase.storage
+  .from("qr-images")
+  .getPublicUrl(filePath);
+    } 
+    catch (err) {
       console.error("Image upload failed:", err);
       if (!isMountedRef.current) return;
       setUploadError("An error occurred while uploading the image. Please try again.");

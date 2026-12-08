@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Img from "../../assets/images/image-icon02.svg";
+import { supabase } from "../../lib/supabaseClient";
+
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 function ImageForm({ formData, updateField }) {
   const [preview, setPreview] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -23,22 +28,66 @@ function ImageForm({ formData, updateField }) {
     }
   };
 
-  const handleFile = (event) => {
+  const handleFile = async (event) => {
     const file = event.target.files?.[0] || null;
+    setUploadError("");
 
-    if (!file || !file.type.startsWith("image/")) {
+    if (!file) {
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
       updateField("imageFile", null);
       resetFileInput();
+      setUploadError("Kripya valid image file (PNG, JPG, WEBP) select karein.");
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      updateField("imageFile", null);
+      resetFileInput();
+      setUploadError("Image size 5 MB se kam rakhein.");
       return;
     }
 
     updateField("imageFile", file);
-    // Agar aapke paas upload API/service hai, toh yahan upload karke:
-    // updateField("imageUrl", uploadedPublicUrl);
+    setUploading(true);
+
+    try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = `uploads/${Date.now()}-${safeName}`;
+
+      const { error: uploadErr } = await supabase.storage
+        .from("qr-images")
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false,
+        });
+
+      if (uploadErr) {
+        throw uploadErr;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from("qr-images")
+        .getPublicUrl(filePath);
+
+      if (!urlData?.publicUrl) {
+        throw new Error("Public URL generate nahi ho paya.");
+      }
+
+      updateField("imageUrl", urlData.publicUrl);
+    } catch (err) {
+      setUploadError(err?.message || "Image upload mein error aaya.");
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleRemoveFile = () => {
     updateField("imageFile", null);
+    updateField("imageUrl", "");
+    setUploadError("");
     resetFileInput();
   };
 
@@ -59,6 +108,7 @@ function ImageForm({ formData, updateField }) {
           ref={fileInputRef}
           type="file"
           accept="image/*"
+          disabled={uploading}
           onChange={handleFile}
         />
 
@@ -67,11 +117,21 @@ function ImageForm({ formData, updateField }) {
         ) : (
           <>
             <span className="upload-icon">↑</span>
-            <strong>Choose image</strong>
-            <small>PNG, JPG, WEBP and other image formats</small>
+            <strong>{uploading ? "Uploading..." : "Choose image"}</strong>
+            <small>PNG, JPG, WEBP and other image formats (Max 5 MB)</small>
           </>
         )}
       </label>
+
+      {uploading && (
+        <p className="field-help">Image cloud par upload ho rahi hai...</p>
+      )}
+
+      {uploadError && (
+        <p className="field-help" style={{ color: "#e9190c" }}>
+          {uploadError}
+        </p>
+      )}
 
       {formData.imageFile && (
         <div className="selected-file">
@@ -81,7 +141,11 @@ function ImageForm({ formData, updateField }) {
               {(formData.imageFile.size / 1024 / 1024).toFixed(2)} MB
             </span>
           </div>
-          <button type="button" onClick={handleRemoveFile}>
+          <button
+            type="button"
+            disabled={uploading}
+            onClick={handleRemoveFile}
+          >
             Remove
           </button>
         </div>
@@ -100,6 +164,7 @@ function ImageForm({ formData, updateField }) {
           value={formData.imageUrl || ""}
           onChange={(e) => {
             const nextUrl = e.target.value;
+            setUploadError("");
             updateField("imageUrl", nextUrl);
             if (nextUrl.trim()) {
               updateField("imageFile", null);
@@ -108,14 +173,14 @@ function ImageForm({ formData, updateField }) {
           }}
         />
         <small className="field-help">
-          Use a public HTTPS URL so the image can be opened from another
-          device after scanning.
+          Upload karne par public URL apne aap fill ho jaayega, ya direct link
+          bhi paste kar sakti hain.
         </small>
       </div>
 
       <div className="info-box">
-        <strong>Important:</strong> A local browser file cannot be encoded as
-        a useful cross-device QR destination. Hosting/storage is required.
+        <strong>Important:</strong> Uploaded images are hosted publicly so anyone
+        who scans the QR code can view the image.
       </div>
     </div>
   );

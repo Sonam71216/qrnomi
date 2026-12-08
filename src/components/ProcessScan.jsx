@@ -16,7 +16,7 @@ function Process() {
                         </div>
                         <p>Step 1 </p>
                         <h4>Open Scanner or Upload</h4>
-                        <p>Allow camera access to open the live scanner instantly, or upload a QR code image/screenshot from your gallery.</p>
+                        <p>Allow camera access for live scanning or upload a QR image from gallery.</p>
                     </div>
                 </div>
                 <div className="col-md-4">
@@ -25,7 +25,7 @@ function Process() {
                         <img src={Step2} alt="" /></div>
                         <p>Step 2 </p>
                         <h4>Point & Detect QR</h4>
-                       <p>Point your camera at the QR code in the frame, or let the scanner detect and decode your image.</p>
+                       <p>Point your camera at the QR code in frame or upload an image.</p>
                     </div>
                 </div>
                 <div className="col-md-4">
@@ -35,7 +35,7 @@ function Process() {
                         </div>
                         <p>Step 3 </p>
                         <h4>View & Take Action</h4>
-                        <p>Instantly view the decoded link or content, and tap to open, copy, or take immediate action.</p>
+                        <p>View the decoded result instantly and tap to open, copy, or act.</p>
                     </div>
                 </div>
             </div>

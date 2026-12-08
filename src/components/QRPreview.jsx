@@ -68,7 +68,7 @@ function QRPreview({ value, generated, type, options = {}, onGenerate, onClear }
       const canvas = await getCanvas(exportSize);
       await new Promise((res) =>
         canvas.toBlob((b) => {
-          saveBlob(b, `qrstudio-${exportSize}x${exportSize}.png`);
+          saveBlob(b, `qrnomi-${exportSize}x${exportSize}.png`);
           res();
         }, "image/png")
       );
@@ -77,7 +77,7 @@ function QRPreview({ value, generated, type, options = {}, onGenerate, onClear }
   const downloadSVG = () =>
     run(async () => {
       const svg = buildQrSvg(value, o, 1000);
-      saveBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "qrstudio.svg");
+      saveBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "qrnomi.svg");
     });
 
   const downloadPDF = () =>
@@ -89,7 +89,7 @@ function QRPreview({ value, generated, type, options = {}, onGenerate, onClear }
         orientation: "portrait",
       });
       pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, exportSize, exportSize);
-      pdf.save(`qrstudio-${exportSize}.pdf`);
+      pdf.save(`qrnomi-${exportSize}.pdf`);
     });
 
   const downloadEPS = () =>
@@ -127,7 +127,7 @@ function QRPreview({ value, generated, type, options = {}, onGenerate, onClear }
         "%%EOF",
       ].join("\n");
 
-      saveBlob(new Blob([eps], { type: "application/postscript" }), `qrstudio-${size}.eps`);
+      saveBlob(new Blob([eps], { type: "application/postscript" }), `qrnomi-${size}.eps`);
     });
 
   const copyValue = async () => {

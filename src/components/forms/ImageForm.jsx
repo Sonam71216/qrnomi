@@ -39,14 +39,14 @@ function ImageForm({ formData, updateField }) {
     if (!file.type.startsWith("image/")) {
       updateField("imageFile", null);
       resetFileInput();
-      setUploadError("Kripya valid image file (PNG, JPG, WEBP) select karein.");
+      setUploadError("Please select  valid image file (PNG, JPG, WEBP)");
       return;
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
       updateField("imageFile", null);
       resetFileInput();
-      setUploadError("Image size 5 MB se kam rakhein.");
+      setUploadError("Image size should be less than 5 MB");
       return;
     }
 
@@ -78,7 +78,7 @@ function ImageForm({ formData, updateField }) {
 
       updateField("imageUrl", urlData.publicUrl);
     } catch (err) {
-      setUploadError(err?.message || "Image upload mein error aaya.");
+      setUploadError(err?.message || "An error occurred while uploading the image.");
     } finally {
       setUploading(false);
     }
@@ -173,8 +173,7 @@ function ImageForm({ formData, updateField }) {
           }}
         />
         <small className="field-help">
-          Upload karne par public URL apne aap fill ho jaayega, ya direct link
-          bhi paste kar sakti hain.
+          Once uploaded, the public URL will be filled in automatically, or you can paste a direct link.
         </small>
       </div>
 

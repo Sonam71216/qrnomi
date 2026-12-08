@@ -4,5 +4,12 @@
       "source": "/(.*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/img/:fileName",
+      "destination": "https://jcfmrsxvjghdnjzgczgc.supabase.co/storage/v1/object/public/qr-images/uploads/:fileName",
+      "permanent": false
+    }
   ]
 }

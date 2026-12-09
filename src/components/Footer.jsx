@@ -15,7 +15,7 @@ const Footer = () => {
             <img src={Logo} alt="" />
             </Link>
             <p className="text-secondary mb-3" style={{ maxWidth: '320px', lineHeight: 1.65 }}>
-              Fast, clean QR code generator and scanner for links, vCards, Wi-Fi, contacts,
+              Create and scan QR codes in seconds for links, vCards, Wi-Fi, contacts,
               events, PDFs, images, and more.
             </p>
           </div>

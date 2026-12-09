@@ -16,5 +16,6 @@
   "destination": "https://jcfmrsxvjghdnjzgczgc.supabase.co/storage/v1/object/public/qr-pdfs/uploads/:fileName",
   "permanent": false
 }
+
   ]
 }

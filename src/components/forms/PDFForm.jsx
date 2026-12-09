@@ -125,7 +125,7 @@ function PDFForm({ formData, updateField }) {
         </p>
       )}
 
-      {formData.pdfFile && (
+   {formData.pdfFile && (
         <div className="selected-file">
           <div>
             <strong>{formData.pdfFile.name}</strong>
@@ -137,6 +137,12 @@ function PDFForm({ formData, updateField }) {
             Remove
           </button>
         </div>
+      )}
+
+      {formData.pdfUrl && (
+        <small className="field-help">
+          Generated Link: <strong>{formData.pdfUrl}</strong>
+        </small>
       )}
 
       <div className="or-divider">

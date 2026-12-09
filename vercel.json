@@ -10,6 +10,11 @@
       "source": "/img/:fileName",
       "destination": "https://jcfmrsxvjghdnjzgczgc.supabase.co/storage/v1/object/public/qr-images/uploads/:fileName",
       "permanent": false
-    }
+    },
+    {
+  "source": "/pdf/:fileName",
+  "destination": "https://jcfmrsxvjghdnjzgczgc.supabase.co/storage/v1/object/public/qr-pdfs/uploads/:fileName",
+  "permanent": false
+}
   ]
 }

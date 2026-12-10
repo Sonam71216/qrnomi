@@ -287,15 +287,18 @@ export function validateQR(type, data) {
       }
       break;
 
-    case "whatsapp": {
-      const raw = data.whatsappNumber.trim();
-      if (!raw) return "Please enter a WhatsApp number.";
-      if (!isValidPhone(raw)) return PHONE_MSG;
-      if (!raw.startsWith("+")) {
-        return "Include the country code, e.g. +91 98765 43210.";
-      }
-      break;
-    }
+   case "whatsapp": {
+  const digits = (formData.whatsappNumber || "").replace(/\D/g, "");
+  if (!digits) return "";
+
+  const cleanNumber =
+    digits.length === 10 ? `91${digits}` : digits;
+
+  const message = (formData.whatsappMessage || "").trim();
+  return message
+    ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/${cleanNumber}`;
+}
 
     case "rating":
       if (data.ratingType === "google") {

@@ -1,5 +1,8 @@
 import React from "react";
+
 function RatingForm({ formData, updateField }) {
+  const activeType = formData.ratingType || "google";
+
   return (
     <div className="special-form">
       <div className="special-heading">
@@ -17,7 +20,7 @@ function RatingForm({ formData, updateField }) {
           className="form-control"
           type="text"
           placeholder="My Business"
-          value={formData.businessName}
+          value={formData.businessName || ""}
           onChange={(e) => updateField("businessName", e.target.value)}
         />
       </div>
@@ -25,7 +28,7 @@ function RatingForm({ formData, updateField }) {
       <div className="rating-tabs">
         <button
           type="button"
-          className={formData.ratingType === "google" ? "active" : ""}
+          className={activeType === "google" ? "active" : ""}
           onClick={() => updateField("ratingType", "google")}
         >
           ⭐ Google Review
@@ -33,14 +36,14 @@ function RatingForm({ formData, updateField }) {
 
         <button
           type="button"
-          className={formData.ratingType === "custom" ? "active" : ""}
+          className={activeType === "custom" ? "active" : ""}
           onClick={() => updateField("ratingType", "custom")}
         >
           ✨ Custom Rating
         </button>
       </div>
 
-      {formData.ratingType === "google" ? (
+      {activeType === "google" ? (
         <div className="rating-content">
           <div className="qr-field">
             <label htmlFor="reviewUrl">Google Review URL</label>
@@ -48,7 +51,7 @@ function RatingForm({ formData, updateField }) {
               id="reviewUrl"
               type="url"
               placeholder="https://g.page/r/your-review-link/review"
-              value={formData.reviewUrl}
+              value={formData.reviewUrl || ""}
               onChange={(e) => updateField("reviewUrl", e.target.value)}
             />
             <small className="field-help">
@@ -70,20 +73,16 @@ function RatingForm({ formData, updateField }) {
               id="ratingQuestion"
               type="text"
               placeholder="How was your experience?"
-              value={formData.ratingQuestion}
-              onChange={(e) =>
-                updateField("ratingQuestion", e.target.value)
-              }
+              value={formData.ratingQuestion || ""}
+              onChange={(e) => updateField("ratingQuestion", e.target.value)}
             />
           </div>
 
           <label className="checkbox-row">
             <input
               type="checkbox"
-              checked={formData.allowReview}
-              onChange={(e) =>
-                updateField("allowReview", e.target.checked)
-              }
+              checked={Boolean(formData.allowReview)}
+              onChange={(e) => updateField("allowReview", e.target.checked)}
             />
             <span>Allow written review</span>
           </label>
@@ -94,10 +93,8 @@ function RatingForm({ formData, updateField }) {
               id="thankYouMessage"
               rows="3"
               placeholder="Thank you for your feedback!"
-              value={formData.thankYouMessage}
-              onChange={(e) =>
-                updateField("thankYouMessage", e.target.value)
-              }
+              value={formData.thankYouMessage || ""}
+              onChange={(e) => updateField("thankYouMessage", e.target.value)}
             />
           </div>
 
@@ -109,10 +106,8 @@ function RatingForm({ formData, updateField }) {
               id="customRatingUrl"
               type="url"
               placeholder="https://yourwebsite.com/rating"
-              value={formData.customRatingUrl}
-              onChange={(e) =>
-                updateField("customRatingUrl", e.target.value)
-              }
+              value={formData.customRatingUrl || ""}
+              onChange={(e) => updateField("customRatingUrl", e.target.value)}
             />
             <small className="field-help">
               Your custom rating form needs to be hosted online. This frontend
@@ -122,7 +117,9 @@ function RatingForm({ formData, updateField }) {
 
           <div className="rating-preview-card">
             <div className="stars">★★★★★</div>
-            <strong>{formData.ratingQuestion || "How was your experience?"}</strong>
+            <strong>
+              {formData.ratingQuestion || "How was your experience?"}
+            </strong>
             <span>
               {formData.allowReview
                 ? "Rating + written review enabled"

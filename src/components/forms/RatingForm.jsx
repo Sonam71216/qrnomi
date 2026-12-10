@@ -1,7 +1,31 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 function RatingForm({ formData, updateField }) {
   const activeType = formData.ratingType || "google";
+
+  const params = new URLSearchParams();
+  if (formData.businessName?.trim()) {
+    params.set("biz", formData.businessName.trim());
+  }
+  if (formData.ratingQuestion?.trim()) {
+    params.set("q", formData.ratingQuestion.trim());
+  }
+  params.set("review", formData.allowReview ? "1" : "0");
+  if (formData.thankYouMessage?.trim()) {
+    params.set("thanks", formData.thankYouMessage.trim());
+  }
+
+  const generatedRateUrl = formData.customRatingUrl?.trim()
+    ? formData.customRatingUrl.trim()
+    : params.toString()
+      ? `https://qrnomi.com/rate?${params.toString()}`
+      : "https://qrnomi.com/rate";
+
+  useEffect(() => {
+    if (activeType === "custom" && formData.generatedRateUrl !== generatedRateUrl) {
+      updateField("generatedRateUrl", generatedRateUrl);
+    }
+  }, [activeType, generatedRateUrl, formData.generatedRateUrl, updateField]);
 
   return (
     <div className="special-form">
@@ -100,7 +124,7 @@ function RatingForm({ formData, updateField }) {
 
           <div className="qr-field">
             <label htmlFor="customRatingUrl">
-              Public Custom Rating Page URL
+              Public Custom Rating Page URL (Optional Override)
             </label>
             <input
               id="customRatingUrl"
@@ -110,8 +134,20 @@ function RatingForm({ formData, updateField }) {
               onChange={(e) => updateField("customRatingUrl", e.target.value)}
             />
             <small className="field-help">
-              Your custom rating form needs to be hosted online. This frontend
-              generates the QR link; it does not store customer responses.
+              Leave blank to automatically use the built-in qrnomi.com/rate link below.
+            </small>
+          </div>
+
+          <div className="qr-field">
+            <label htmlFor="generatedRateUrl">Generated Rating Link</label>
+            <input
+              id="generatedRateUrl"
+              type="url"
+              readOnly
+              value={generatedRateUrl}
+            />
+            <small className="field-help">
+              Scanning the QR code opens this link with your question, review setting, and thank-you message.
             </small>
           </div>
 

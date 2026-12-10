@@ -7,6 +7,7 @@ import CreateQRPage from "./pages/CreateQRPage";
 import ScanQRPage from "./pages/ScanQRPage";
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import NotFound from './pages/NotFound';
+import RatingPage from "./pages/RatingPage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/create" element={<CreateQRPage />} />
             <Route path="/scan" element={<ScanQRPage />} />
+            <Route path="/rate" element={<RatingPage/>} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

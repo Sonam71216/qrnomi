@@ -287,15 +287,13 @@ export function validateQR(type, data) {
       }
       break;
 
- case "whatsapp": {
+case "whatsapp": {
   let cleanNumber = (formData.whatsappNumber || "").replace(/\D/g, "");
 
-  // Agar leading 0 ho (jaise 09876543210) toh hata dein
-  if (cleanNumber.startsWith("0")) {
+  if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
     cleanNumber = cleanNumber.slice(1);
   }
 
-  // Agar sirf 10 digits hain (bina country code), toh default 91 lagayein
   if (cleanNumber.length === 10) {
     cleanNumber = `91${cleanNumber}`;
   }
@@ -303,9 +301,12 @@ export function validateQR(type, data) {
   if (!cleanNumber) return "";
 
   const message = (formData.whatsappMessage || "").trim();
-  return message
+  const waUrl = message
     ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`
     : `https://wa.me/${cleanNumber}`;
+
+  console.log("WA Debug:", { raw: formData.whatsappNumber, cleanNumber, waUrl });
+  return waUrl;
 }
 
     case "rating":

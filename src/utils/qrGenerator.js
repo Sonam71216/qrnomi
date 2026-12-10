@@ -287,12 +287,20 @@ export function validateQR(type, data) {
       }
       break;
 
-   case "whatsapp": {
-  const digits = (formData.whatsappNumber || "").replace(/\D/g, "");
-  if (!digits) return "";
+ case "whatsapp": {
+  let cleanNumber = (formData.whatsappNumber || "").replace(/\D/g, "");
 
-  const cleanNumber =
-    digits.length === 10 ? `91${digits}` : digits;
+  // Agar leading 0 ho (jaise 09876543210) toh hata dein
+  if (cleanNumber.startsWith("0")) {
+    cleanNumber = cleanNumber.slice(1);
+  }
+
+  // Agar sirf 10 digits hain (bina country code), toh default 91 lagayein
+  if (cleanNumber.length === 10) {
+    cleanNumber = `91${cleanNumber}`;
+  }
+
+  if (!cleanNumber) return "";
 
   const message = (formData.whatsappMessage || "").trim();
   return message

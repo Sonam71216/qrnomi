@@ -29,12 +29,12 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/createqr" className="qrn-footer-link">
+                <Link to="/create" className="qrn-footer-link">
                   Create QR
                 </Link>
               </li>
               <li>
-                <Link to="/scanqr" className="qrn-footer-link">
+                <Link to="/scan" className="qrn-footer-link">
                   Scan QR
                 </Link>
               </li>

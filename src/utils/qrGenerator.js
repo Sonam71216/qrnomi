@@ -7,9 +7,9 @@ const cleanPhone = (value = "") => value.replace(/[^\d+]/g, "");
 
 /* ---------- Validation helpers ---------- */
 
-const PHONE_MIN_DIGITS = 10; // chaho to change kar lo
+const PHONE_MIN_DIGITS = 10; // let changes
 const PHONE_MAX_DIGITS = 15; // international standard (E.164)
-const ALLOW_PAST_EVENTS = false; // true karoge to purani date bhi chalegi
+const ALLOW_PAST_EVENTS = false; // true to change the old date
 
 const isValidUrl = (value) => {
   try {
@@ -287,27 +287,21 @@ export function validateQR(type, data) {
       }
       break;
 
-case "whatsapp": {
-  let cleanNumber = (formData.whatsappNumber || "").replace(/\D/g, "");
+   case "whatsapp": {
+      let cleanNumber = cleanPhone(data.whatsappNumber).replace(/^\+/, "");
+      if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
+        cleanNumber = cleanNumber.slice(1);
+      }
+      if (cleanNumber.length === 10) {
+        cleanNumber = `91${cleanNumber}`;
+      }
+      if (!cleanNumber) return "";
 
-  if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
-    cleanNumber = cleanNumber.slice(1);
-  }
-
-  if (cleanNumber.length === 10) {
-    cleanNumber = `91${cleanNumber}`;
-  }
-
-  if (!cleanNumber) return "";
-
-  const message = (formData.whatsappMessage || "").trim();
-  const waUrl = message
-    ? `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`
-    : `https://wa.me/${cleanNumber}`;
-
-  console.log("WA Debug:", { raw: formData.whatsappNumber, cleanNumber, waUrl });
-  return waUrl;
-}
+      const message = (data.whatsappMessage || "").trim();
+      return `https://wa.me/${cleanNumber}${
+        message ? `?text=${encodeURIComponent(message)}` : ""
+      }`;
+    }
 
     case "rating":
       if (data.ratingType === "google") {

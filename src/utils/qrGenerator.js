@@ -305,7 +305,7 @@ export function validateQR(type, data) {
         message ? `?text=${encodeURIComponent(message)}` : ""
       }`;
     }
-
+break;
     case "rating":
       if (data.ratingType === "google") {
         if (!data.reviewUrl.trim()) return "Please enter your Google review URL.";

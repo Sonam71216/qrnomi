@@ -287,14 +287,17 @@ export function validateQR(type, data) {
       }
       break;
 
-   case "whatsapp": {
-      let cleanNumber = cleanPhone(data.whatsappNumber).replace(/^\+/, "");
+  case "whatsapp": {
+      let cleanNumber = cleanPhone(data.whatsappNumber || "").replace(/^\+/, "");
+
       if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
         cleanNumber = cleanNumber.slice(1);
       }
+
       if (cleanNumber.length === 10) {
         cleanNumber = `91${cleanNumber}`;
       }
+
       if (!cleanNumber) return "";
 
       const message = (data.whatsappMessage || "").trim();

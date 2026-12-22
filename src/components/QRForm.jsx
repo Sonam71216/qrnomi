@@ -282,7 +282,7 @@ function QRForm({ qrType, formData = {}, updateField, error }) {
           </div>
         );
 
-      case "whatsapp":
+           case "whatsapp":
         return (
           <div className="form-grid-full">
             <div className="qr-field full">
@@ -291,9 +291,14 @@ function QRForm({ qrType, formData = {}, updateField, error }) {
                 className="form-control"
                 id="whatsappNumber"
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]*"
                 placeholder="e.g. 9876543210"
                 value={formData.whatsappNumber ?? ""}
-                onChange={(e) => updateField("whatsappNumber", e.target.value)}
+                onChange={(e) => {
+                  const digitsOnly = e.target.value.replace(/\D/g, "");
+                  updateField("whatsappNumber", digitsOnly);
+                }}
               />
             </div>
             <div className="qr-field full">
@@ -309,6 +314,7 @@ function QRForm({ qrType, formData = {}, updateField, error }) {
             </div>
           </div>
         );
+
 
       case "rating":
         return <RatingForm formData={formData} updateField={updateField} />;

@@ -22,13 +22,25 @@ const isValidUrl = (value) => {
 
 // Sirf digits, space, -, ( ) aur shuru mein + allowed. Letters allowed nahi.
 const isValidPhone = (value = "") => {
-  const raw = value.trim();
+  const raw = String(value).trim();
   if (!/^\+?[\d\s\-()]+$/.test(raw)) return false;
   const digits = raw.replace(/\D/g, "");
   return digits.length >= PHONE_MIN_DIGITS && digits.length <= PHONE_MAX_DIGITS;
 };
 
+const normalizeWhatsAppNumber = (value = "") => {
+  let cleanNumber = cleanPhone(value || "").replace(/^\+/, "");
 
+  if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
+    cleanNumber = cleanNumber.slice(1);
+  }
+
+  if (cleanNumber.length === 10) {
+    cleanNumber = `91${cleanNumber}`;
+  }
+
+  return cleanNumber;
+};
 
 const PHONE_MSG = `Enter a valid phone number (${PHONE_MIN_DIGITS}-${PHONE_MAX_DIGITS} digits, e.g. +91 98765 43210).`;
 const EMAIL_MSG = "Please enter a valid email address, e.g. name@example.com.";
@@ -53,39 +65,39 @@ const matchesDomain = (url, domains) => {
 
 /* ---------- QR content ---------- */
 
-export function createQRContent(type, data) {
+export function createQRContent(type, data = {}) {
   switch (type) {
     case "website":
-      return data.website.trim();
+      return (data.website || "").trim();
 
     case "phone":
-      return `tel:${cleanPhone(data.phone)}`;
+      return `tel:${cleanPhone(data.phone || "")}`;
 
     case "email": {
       const params = new URLSearchParams();
 
-      if (data.emailSubject.trim()) {
+      if ((data.emailSubject || "").trim()) {
         params.set("subject", data.emailSubject.trim());
       }
 
-      if (data.emailMessage.trim()) {
+      if ((data.emailMessage || "").trim()) {
         params.set("body", data.emailMessage.trim());
       }
 
       const query = params.toString();
-      return `mailto:${data.email.trim()}${query ? `?${query}` : ""}`;
+      return `mailto:${(data.email || "").trim()}${query ? `?${query}` : ""}`;
     }
 
     case "text":
-      return data.text.trim();
+      return (data.text || "").trim();
 
     case "contact":
       return [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        `FN:${data.contactName.trim()}`,
-        `TEL:${cleanPhone(data.contactPhone)}`,
-        `EMAIL:${data.contactEmail.trim()}`,
+        `FN:${(data.contactName || "").trim()}`,
+        `TEL:${cleanPhone(data.contactPhone || "")}`,
+        `EMAIL:${(data.contactEmail || "").trim()}`,
         "END:VCARD"
       ].join("\n");
 
@@ -93,39 +105,39 @@ export function createQRContent(type, data) {
       return [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        `N:${data.lastName.trim()};${data.firstName.trim()}`,
-        `FN:${`${data.firstName} ${data.lastName}`.trim()}`,
-        `ORG:${data.company.trim()}`,
-        `TITLE:${data.jobTitle.trim()}`,
-        `TEL:${cleanPhone(data.vcardPhone)}`,
-        `EMAIL:${data.vcardEmail.trim()}`,
-        `URL:${data.websiteUrl.trim()}`,
-        `ADR:;;${data.address.trim()};;;;`,
+        `N:${(data.lastName || "").trim()};${(data.firstName || "").trim()}`,
+        `FN:${`${data.firstName || ""} ${data.lastName || ""}`.trim()}`,
+        `ORG:${(data.company || "").trim()}`,
+        `TITLE:${(data.jobTitle || "").trim()}`,
+        `TEL:${cleanPhone(data.vcardPhone || "")}`,
+        `EMAIL:${(data.vcardEmail || "").trim()}`,
+        `URL:${(data.websiteUrl || "").trim()}`,
+        `ADR:;;${(data.address || "").trim()};;;;`,
         "END:VCARD"
       ].join("\n");
 
     case "location":
       return `geo:${data.latitude},${data.longitude}?q=${encodeURIComponent(
-        data.locationName.trim()
+        (data.locationName || "").trim()
       )}`;
 
     case "social":
-      return data.socialUrl.trim();
+      return (data.socialUrl || "").trim();
 
     case "sms":
-      return `SMSTO:${cleanPhone(data.smsPhone)}:${data.smsMessage.trim()}`;
+      return `SMSTO:${cleanPhone(data.smsPhone || "")}:${(data.smsMessage || "").trim()}`;
 
     case "event": {
-      const start = `${data.eventStartDate.replaceAll("-", "")}T${data.eventStartTime.replace(":", "")}00`;
-      const end = `${data.eventEndDate.replaceAll("-", "")}T${data.eventEndTime.replace(":", "")}00`;
+      const start = `${(data.eventStartDate || "").replaceAll("-", "")}T${(data.eventStartTime || "").replace(":", "")}00`;
+      const end = `${(data.eventEndDate || "").replaceAll("-", "")}T${(data.eventEndTime || "").replace(":", "")}00`;
 
       return [
         "BEGIN:VEVENT",
-        `SUMMARY:${data.eventName.trim()}`,
+        `SUMMARY:${(data.eventName || "").trim()}`,
         `DTSTART:${start}`,
         `DTEND:${end}`,
-        `LOCATION:${data.eventLocation.trim()}`,
-        `DESCRIPTION:${data.eventDescription.trim()}`,
+        `LOCATION:${(data.eventLocation || "").trim()}`,
+        `DESCRIPTION:${(data.eventDescription || "").trim()}`,
         "END:VEVENT"
       ].join("\n");
     }
@@ -140,23 +152,25 @@ export function createQRContent(type, data) {
       ].join("");
 
     case "whatsapp": {
-      const number = cleanPhone(data.whatsappNumber).replace(/^\+/, "");
-      const message = data.whatsappMessage.trim();
+      const number = normalizeWhatsAppNumber(data.whatsappNumber);
+      if (!number) return "";
 
-      return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ""
-        }`;
+      const message = (data.whatsappMessage || "").trim();
+      return `https://wa.me/${number}${
+        message ? `?text=${encodeURIComponent(message)}` : ""
+      }`;
     }
 
     case "rating":
       return data.ratingType === "google"
-        ? data.reviewUrl.trim()
-        : data.customRatingUrl.trim();
+        ? (data.reviewUrl || "").trim()
+        : (data.customRatingUrl || "").trim();
 
     case "pdf":
-      return data.pdfUrl.trim();
+      return (data.pdfUrl || "").trim();
 
     case "image":
-      return data.imageUrl.trim();
+      return (data.imageUrl || "").trim();
 
     default:
       return "";
@@ -165,55 +179,54 @@ export function createQRContent(type, data) {
 
 /* ---------- Validation ---------- */
 
-export function validateQR(type, data) {
+export function validateQR(type, data = {}) {
   switch (type) {
     case "website":
-      if (!data.website.trim()) return "Please enter a website URL.";
+      if (!(data.website || "").trim()) return "Please enter a website URL.";
       if (!isValidUrl(data.website.trim())) {
         return "Please enter a valid URL such as https://example.com.";
       }
       break;
 
     case "phone":
-      if (!data.phone.trim()) return "Please enter a phone number.";
+      if (!(data.phone || "").trim()) return "Please enter a phone number.";
       if (!isValidPhone(data.phone)) return PHONE_MSG;
       break;
 
     case "email":
-      if (!data.email.trim()) return "Please enter an email address.";
+      if (!(data.email || "").trim()) return "Please enter an email address.";
       if (!isValidEmail(data.email)) return EMAIL_MSG;
       break;
 
     case "text":
-      if (!data.text.trim()) return "Please enter some text.";
+      if (!(data.text || "").trim()) return "Please enter some text.";
       break;
 
     case "contact":
-      if (!data.contactName.trim()) return "Please enter the contact name.";
-      if (!data.contactPhone.trim()) {
+      if (!(data.contactName || "").trim()) return "Please enter the contact name.";
+      if (!(data.contactPhone || "").trim()) {
         return "Please enter the contact phone number.";
       }
       if (!isValidPhone(data.contactPhone)) return PHONE_MSG;
-      // Email optional hai, lekin dali ho to sahi honi chahiye
-      if (data.contactEmail.trim() && !isValidEmail(data.contactEmail)) {
+      if ((data.contactEmail || "").trim() && !isValidEmail(data.contactEmail)) {
         return EMAIL_MSG;
       }
       break;
 
     case "vcard":
-      if (!data.firstName.trim() && !data.lastName.trim()) {
+      if (!(data.firstName || "").trim() && !(data.lastName || "").trim()) {
         return "Please enter at least a first or last name.";
       }
-      if (!data.vcardPhone.trim() && !data.vcardEmail.trim()) {
+      if (!(data.vcardPhone || "").trim() && !(data.vcardEmail || "").trim()) {
         return "Please enter a phone number or email.";
       }
-      if (data.vcardPhone.trim() && !isValidPhone(data.vcardPhone)) {
+      if ((data.vcardPhone || "").trim() && !isValidPhone(data.vcardPhone)) {
         return PHONE_MSG;
       }
-      if (data.vcardEmail.trim() && !isValidEmail(data.vcardEmail)) {
+      if ((data.vcardEmail || "").trim() && !isValidEmail(data.vcardEmail)) {
         return EMAIL_MSG;
       }
-      if (data.websiteUrl.trim() && !isValidUrl(data.websiteUrl.trim())) {
+      if ((data.websiteUrl || "").trim() && !isValidUrl(data.websiteUrl.trim())) {
         return "Please enter a valid website URL such as https://example.com.";
       }
       break;
@@ -237,7 +250,7 @@ export function validateQR(type, data) {
     }
 
     case "social": {
-      const url = data.socialUrl.trim();
+      const url = (data.socialUrl || "").trim();
       if (!url) return "Please enter a social profile URL.";
       if (!isValidUrl(url)) {
         return "Please enter a valid social profile URL.";
@@ -250,13 +263,13 @@ export function validateQR(type, data) {
     }
 
     case "sms":
-      if (!data.smsPhone.trim()) return "Please enter a phone number.";
+      if (!(data.smsPhone || "").trim()) return "Please enter a phone number.";
       if (!isValidPhone(data.smsPhone)) return PHONE_MSG;
-      if (!data.smsMessage.trim()) return "Please enter an SMS message.";
+      if (!(data.smsMessage || "").trim()) return "Please enter an SMS message.";
       break;
 
     case "event": {
-      if (!data.eventName.trim()) return "Please enter an event name.";
+      if (!(data.eventName || "").trim()) return "Please enter an event name.";
       if (!data.eventStartDate || !data.eventStartTime) {
         return "Please enter the event start date and time.";
       }
@@ -280,41 +293,30 @@ export function validateQR(type, data) {
     }
 
     case "wifi":
-      if (!data.wifiName.trim()) return "Please enter the Wi-Fi network name.";
-      if (data.wifiSecurity !== "nopass" && !data.wifiPassword.trim()) {
+      if (!(data.wifiName || "").trim()) return "Please enter the Wi-Fi network name.";
+      if (data.wifiSecurity !== "nopass" && !(data.wifiPassword || "").trim()) {
         return "Please enter the Wi-Fi password.";
       }
       break;
 
     case "whatsapp": {
-      let cleanNumber = cleanPhone(data.whatsappNumber || "").replace(/^\+/, "");
-
-      if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
-        cleanNumber = cleanNumber.slice(1);
-      }
-
-      if (cleanNumber.length === 10) {
-        cleanNumber = `91${cleanNumber}`;
-      }
-
-      if (!cleanNumber) return "";
-
-      const message = (data.whatsappMessage || "").trim();
-      return `https://wa.me/${cleanNumber}${message ? `?text=${encodeURIComponent(message)}` : ""
-        }`;
-    }
+      const raw = (data.whatsappNumber || "").trim();
+      if (!raw) return "Please enter a WhatsApp number.";
+      if (!isValidPhone(raw)) return PHONE_MSG;
       break;
+    }
+
     case "rating":
       if (data.ratingType === "google") {
-        if (!data.reviewUrl.trim()) return "Please enter your Google review URL.";
+        if (!(data.reviewUrl || "").trim()) return "Please enter your Google review URL.";
         if (!isValidUrl(data.reviewUrl.trim())) {
           return "Please enter a valid Google review URL.";
         }
       } else {
-        if (!data.ratingQuestion.trim()) {
+        if (!(data.ratingQuestion || "").trim()) {
           return "Please enter a rating question.";
         }
-        if (!data.customRatingUrl.trim()) {
+        if (!(data.customRatingUrl || "").trim()) {
           return "Enter the public URL of your custom rating page.";
         }
         if (!isValidUrl(data.customRatingUrl.trim())) {
@@ -324,7 +326,7 @@ export function validateQR(type, data) {
       break;
 
     case "pdf":
-      if (!data.pdfUrl.trim()) {
+      if (!(data.pdfUrl || "").trim()) {
         if (data.pdfFile) {
           return "PDF selected. Enter a public PDF URL so the QR can work on other devices.";
         }
@@ -336,7 +338,7 @@ export function validateQR(type, data) {
       break;
 
     case "image":
-      if (!data.imageUrl.trim()) {
+      if (!(data.imageUrl || "").trim()) {
         if (data.imageFile) {
           return "Image selected. Enter a public image URL so the QR can work on other devices.";
         }

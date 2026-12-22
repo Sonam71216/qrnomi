@@ -139,7 +139,36 @@ function QRForm({ qrType, formData = {}, updateField, error }) {
           </div>
         );
 
-      case "location":
+           case "location": {
+        const handleUseCurrentLocation = () => {
+          if (!navigator.geolocation) {
+            updateField("locationError", "Geolocation is not supported in this browser.");
+            return;
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              updateField("latitude", String(pos.coords.latitude.toFixed(6)));
+              updateField("longitude", String(pos.coords.longitude.toFixed(6)));
+              updateField("locationError", "");
+            },
+            () => {
+              updateField("locationError", "Could not fetch current location. Enter coordinates manually.");
+            }
+          );
+        };
+
+        const handleMapsUrlChange = (rawUrl) => {
+          updateField("locationUrl", rawUrl);
+
+          // Matches @28.6129,77.2295 or ?q=28.6129,77.2295 or /search/28.6129,77.2295
+          const match = rawUrl.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+          if (match) {
+            updateField("latitude", match[1]);
+            updateField("longitude", match[2]);
+          }
+        };
+
         return (
           <div className="form-grid">
             {input("Location Name", "locationName", formData, updateField, {
@@ -156,8 +185,30 @@ function QRForm({ qrType, formData = {}, updateField, error }) {
               step: "any",
               placeholder: "77.2295"
             })}
+            <div className="qr-field full">
+              <label htmlFor="locationUrl">Google Maps Link (Optional auto-fill)</label>
+              <input
+                className="form-control"
+                id="locationUrl"
+                type="url"
+                placeholder="Paste Google Maps URL with coordinates..."
+                value={formData.locationUrl ?? ""}
+                onChange={(e) => handleMapsUrlChange(e.target.value)}
+              />
+            </div>
+            <div className="qr-field full">
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={handleUseCurrentLocation}
+              >
+                Use Current Location
+              </button>
+            </div>
           </div>
         );
+      }
+
 
       case "social":
         return (

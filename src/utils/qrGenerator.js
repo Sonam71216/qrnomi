@@ -231,23 +231,18 @@ export function validateQR(type, data = {}) {
       }
       break;
 
-    case "location": {
-      if (!data.latitude || !data.longitude) {
-        return "Please enter latitude and longitude.";
-      }
-      const lat = Number(data.latitude);
-      const lng = Number(data.longitude);
-      if (Number.isNaN(lat) || Number.isNaN(lng)) {
-        return "Latitude and longitude must be numbers.";
-      }
-      if (lat < -90 || lat > 90) {
-        return "Latitude must be between -90 and 90.";
-      }
-      if (lng < -180 || lng > 180) {
-        return "Longitude must be between -180 and 180.";
-      }
-      break;
+       case "location": {
+      const lat = String(data.latitude ?? "").trim();
+      const lng = String(data.longitude ?? "").trim();
+      const label = (data.locationName || "").trim();
+
+      if (!lat || !lng) return "";
+
+      // Universal fallback that opens on both Android & iOS scanners
+      const query = label ? `${lat},${lng} (${label})` : `${lat},${lng}`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
+
 
     case "social": {
       const url = (data.socialUrl || "").trim();

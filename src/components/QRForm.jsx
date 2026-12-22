@@ -11,14 +11,14 @@ const input = (label, field, formData, updateField, props = {}) => (
     <input
       className="form-control"
       id={field}
-      value={formData[field] ?? ""}
+      value={formData?.[field] ?? ""}
       onChange={(e) => updateField(field, e.target.value)}
       {...props}
     />
   </div>
 );
 
-function QRForm({ qrType, formData, updateField, error }) {
+function QRForm({ qrType, formData = {}, updateField, error }) {
   const renderForm = () => {
     switch (qrType) {
       case "website":
@@ -59,7 +59,7 @@ function QRForm({ qrType, formData, updateField, error }) {
                 id="emailMessage"
                 rows="5"
                 placeholder="Write your email message..."
-                value={formData.emailMessage}
+                value={formData.emailMessage ?? ""}
                 onChange={(e) => updateField("emailMessage", e.target.value)}
               />
             </div>
@@ -76,7 +76,7 @@ function QRForm({ qrType, formData, updateField, error }) {
                 id="text"
                 rows="7"
                 placeholder="Enter any text..."
-                value={formData.text}
+                value={formData.text ?? ""}
                 onChange={(e) => updateField("text", e.target.value)}
               />
             </div>
@@ -167,7 +167,7 @@ function QRForm({ qrType, formData, updateField, error }) {
               <select
                 className="form-select"
                 id="socialPlatform"
-                value={formData.socialPlatform}
+                value={formData.socialPlatform ?? "Instagram"}
                 onChange={(e) => updateField("socialPlatform", e.target.value)}
               >
                 <option>Instagram</option>
@@ -198,7 +198,7 @@ function QRForm({ qrType, formData, updateField, error }) {
                 id="smsMessage"
                 rows="5"
                 placeholder="Write your SMS..."
-                value={formData.smsMessage}
+                value={formData.smsMessage ?? ""}
                 onChange={(e) => updateField("smsMessage", e.target.value)}
               />
             </div>
@@ -235,7 +235,7 @@ function QRForm({ qrType, formData, updateField, error }) {
                 id="eventDescription"
                 rows="5"
                 placeholder="Event details..."
-                value={formData.eventDescription}
+                value={formData.eventDescription ?? ""}
                 onChange={(e) => updateField("eventDescription", e.target.value)}
               />
             </div>
@@ -255,7 +255,7 @@ function QRForm({ qrType, formData, updateField, error }) {
               <select
                 className="form-select"
                 id="wifiSecurity"
-                value={formData.wifiSecurity}
+                value={formData.wifiSecurity ?? "WPA"}
                 onChange={(e) => updateField("wifiSecurity", e.target.value)}
               >
                 <option value="WPA">WPA/WPA2/WPA3</option>
@@ -274,7 +274,7 @@ function QRForm({ qrType, formData, updateField, error }) {
               <input
                 className="form-check-input"
                 type="checkbox"
-                checked={formData.wifiHidden}
+                checked={Boolean(formData.wifiHidden)}
                 onChange={(e) => updateField("wifiHidden", e.target.checked)}
               />
               <span>Hidden network</span>
@@ -282,33 +282,33 @@ function QRForm({ qrType, formData, updateField, error }) {
           </div>
         );
 
-     case "whatsapp":
-  return (
-    <div className="form-grid-full">
-      <div className="qr-field full">
-        <label htmlFor="whatsappNumber">WhatsApp Number</label>
-        <input
-          className="form-control"
-          id="whatsappNumber"
-          type="tel"
-          placeholder="e.g. 9876543210 or 919876543210"
-          value={formData.whatsappNumber || ""}
-          onChange={(e) => updateField("whatsappNumber", e.target.value)}
-        />
-      </div>
-      <div className="qr-field full">
-        <label htmlFor="whatsappMessage">Pre-filled Message</label>
-        <textarea
-          className="form-control"
-          id="whatsappMessage"
-          rows="5"
-          placeholder="Hello, I would like to know more..."
-          value={formData.whatsappMessage || ""}
-          onChange={(e) => updateField("whatsappMessage", e.target.value)}
-        />
-      </div>
-    </div>
-  );
+      case "whatsapp":
+        return (
+          <div className="form-grid-full">
+            <div className="qr-field full">
+              <label htmlFor="whatsappNumber">WhatsApp Number</label>
+              <input
+                className="form-control"
+                id="whatsappNumber"
+                type="tel"
+                placeholder="e.g. 9876543210"
+                value={formData.whatsappNumber ?? ""}
+                onChange={(e) => updateField("whatsappNumber", e.target.value)}
+              />
+            </div>
+            <div className="qr-field full">
+              <label htmlFor="whatsappMessage">Pre-filled Message</label>
+              <textarea
+                className="form-control"
+                id="whatsappMessage"
+                rows="5"
+                placeholder="Hello, I would like to know more..."
+                value={formData.whatsappMessage ?? ""}
+                onChange={(e) => updateField("whatsappMessage", e.target.value)}
+              />
+            </div>
+          </div>
+        );
 
       case "rating":
         return <RatingForm formData={formData} updateField={updateField} />;

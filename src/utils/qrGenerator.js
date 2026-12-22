@@ -143,9 +143,8 @@ export function createQRContent(type, data) {
       const number = cleanPhone(data.whatsappNumber).replace(/^\+/, "");
       const message = data.whatsappMessage.trim();
 
-      return `https://wa.me/${number}${
-        message ? `?text=${encodeURIComponent(message)}` : ""
-      }`;
+      return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ""
+        }`;
     }
 
     case "rating":
@@ -287,7 +286,7 @@ export function validateQR(type, data) {
       }
       break;
 
-  case "whatsapp": {
+    case "whatsapp": {
       let cleanNumber = cleanPhone(data.whatsappNumber || "").replace(/^\+/, "");
 
       if (cleanNumber.startsWith("0") && !cleanNumber.startsWith("091")) {
@@ -301,11 +300,10 @@ export function validateQR(type, data) {
       if (!cleanNumber) return "";
 
       const message = (data.whatsappMessage || "").trim();
-      return `https://wa.me/${cleanNumber}${
-        message ? `?text=${encodeURIComponent(message)}` : ""
-      }`;
+      return `https://wa.me/${cleanNumber}${message ? `?text=${encodeURIComponent(message)}` : ""
+        }`;
     }
-break;
+      break;
     case "rating":
       if (data.ratingType === "google") {
         if (!data.reviewUrl.trim()) return "Please enter your Google review URL.";

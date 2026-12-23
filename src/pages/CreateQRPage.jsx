@@ -4,13 +4,36 @@ import QRForm from "../components/QRForm";
 import QRPreview from "../components/QRPreview";
 import QRCustomizer from "../components/QRCustomizer";
 import { qrTypes } from "../data/qrTypes";
-import bannerImg from '../assets/images/banner.jpg';
+import bannerImg from "../assets/images/banner.jpg";
 import { createQRContent, validateQR } from "../utils/qrGenerator";
 import { defaultQrOptions } from "../utils/qrDefaults";
 import Process from "../components/Process";
 import FAQSection from "../components/FAQSection";
 import FeatureSection from "../components/FeatureSection";
-import usePageMeta from '../hooks/usePageMeta';
+import usePageMeta from "../hooks/usePageMeta";
+
+const typeMeta = {
+  website: {
+    title: "Website QR Code Generator | QR Nomi",
+    description: "Create a free static URL QR code in seconds with custom colors and PNG/SVG export."
+  },
+  whatsapp: {
+    title: "WhatsApp QR Code Generator | QR Nomi",
+    description: "Generate a WhatsApp QR code with auto-formatted country code and pre-filled message."
+  },
+  location: {
+    title: "Location QR Code Generator | QR Nomi",
+    description: "Create a location QR code using coordinates or a map link for easy navigation."
+  },
+  wifi: {
+    title: "Wi-Fi QR Code Generator | QR Nomi",
+    description: "Generate a Wi-Fi QR code so guests can connect without typing passwords."
+  },
+  vcard: {
+    title: "vCard QR Code Generator | QR Nomi",
+    description: "Create a digital business card QR code with contact details, company, and links."
+  }
+};
 
 const initialFormData = {
   website: "",
@@ -63,6 +86,12 @@ const initialFormData = {
   imageUrl: ""
 };
 
+const trackEvent = (name, params = {}) => {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+};
+
 function CreateQRPage() {
   const [qrType, setQrType] = useState("website");
   const [formData, setFormData] = useState(initialFormData);
@@ -72,6 +101,21 @@ function CreateQRPage() {
   const [qrOptions, setQrOptions] = useState(defaultQrOptions);
 
   const selectedType = qrTypes.find((item) => item.id === qrType);
+
+  const activeMeta = typeMeta[qrType] || {
+    title: `${selectedType?.label || "QR"} Code Generator | QR Nomi`,
+    description:
+      selectedType?.description ||
+      "Select a QR type, enter your details, and generate a high-quality QR code."
+  };
+
+  usePageMeta({
+    title: activeMeta.title,
+    description: activeMeta.description,
+    canonicalPath: "/create",
+    ogTitle: activeMeta.title,
+    ogDescription: activeMeta.description
+  });
 
   const updateField = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -83,6 +127,7 @@ function CreateQRPage() {
     setError("");
     setGenerated(false);
     setQrValue("");
+    trackEvent("qr_type_selected", { qr_type: type });
   };
 
   const handleGenerate = () => {
@@ -103,80 +148,85 @@ function CreateQRPage() {
     setQrValue(content);
     setGenerated(true);
     setError("");
+    trackEvent("qr_generated", { qr_type: qrType, source_route: "/create" });
   };
 
   const handleClear = () => {
-    setFormData(initialFormData);
+    setFormData({ ...initialFormData });
     setQrValue("");
     setError("");
     setGenerated(false);
     setQrType("website");
-    setQrOptions(defaultQrOptions);
+    setQrOptions({ ...defaultQrOptions });
   };
 
   return (
     <>
-    <section className="generator-section" id="generator" style={{ backgroundImage: `url(${bannerImg})` }}>
-      <div className="container">
-        <div className="section-heading text-center">
-          <span className="eyebrow">QR GENERATOR</span>
-          <h2>Create your QR code</h2>
-          <p>
-            Select a QR type, enter your information and generate a
-            high-quality QR code in seconds.
-          </p>
-        </div>
+      <section
+        className="generator-section"
+        id="generator"
+        style={{ backgroundImage: `url(${bannerImg})` }}
+      >
+        <div className="container">
+          <div className="section-heading text-center">
+            <span className="eyebrow">QR GENERATOR</span>
+            <h2>Create your QR code</h2>
+            <p>
+              Select a QR type, enter your information and generate a
+              high-quality QR code in seconds.
+            </p>
+          </div>
 
-        <div className="type-panel mt-4">
-          <aside className="qrselector">
-            <QRTypeSelector
-              types={qrTypes}
-              selectedType={qrType}
-              onSelect={handleTypeChange}
-            />
-          </aside>
-        </div>
-
-        <div className="row g-3 mt-0 inner-box">
-          <div className="col-lg-8 mt-0">
-            <section className="form-panel">
-              <div className="panel-header">
-                <div>
-                  <span className="panel-kicker">
-                    {selectedType?.img} {selectedType?.label}
-                  </span>
-                  <h3>{selectedType?.title}</h3>
-                  <p>{selectedType?.description}</p>
-                </div>
-              </div>
-
-              <QRForm
-                qrType={qrType}
-                formData={formData}
-                updateField={updateField}
-                error={error}
+          <div className="type-panel mt-4">
+            <aside className="qrselector">
+              <QRTypeSelector
+                types={qrTypes}
+                selectedType={qrType}
+                onSelect={handleTypeChange}
               />
-
-              <QRCustomizer options={qrOptions} setOptions={setQrOptions} />
-            </section>
+            </aside>
           </div>
 
-          <div className="col-lg-4 mt-0 bg-clr">
-            <QRPreview
-              value={qrValue}
-              generated={generated}
-              type={selectedType?.label}
-              options={qrOptions}
-              onGenerate={handleGenerate}
-              onClear={handleClear}
-            />
+          <div className="row g-3 mt-0 inner-box">
+            <div className="col-lg-8 mt-0">
+              <section className="form-panel">
+                <div className="panel-header">
+                  <div>
+                    <span className="panel-kicker">
+                      {selectedType?.img} {selectedType?.label}
+                    </span>
+                    <h3>{selectedType?.title}</h3>
+                    <p>{selectedType?.description}</p>
+                  </div>
+                </div>
+
+                <QRForm
+                  qrType={qrType}
+                  formData={formData}
+                  updateField={updateField}
+                  error={error}
+                />
+
+                <QRCustomizer options={qrOptions} setOptions={setQrOptions} />
+              </section>
+            </div>
+
+            <div className="col-lg-4 mt-0 bg-clr">
+              <QRPreview
+                value={qrValue}
+                generated={generated}
+                type={selectedType?.label}
+                options={qrOptions}
+                onGenerate={handleGenerate}
+                onClear={handleClear}
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <Process />
-    <FeatureSection />
-    <FAQSection />
+      </section>
+      <Process />
+      <FeatureSection />
+      <FAQSection />
     </>
   );
 }

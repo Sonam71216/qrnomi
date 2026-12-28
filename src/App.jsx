@@ -8,10 +8,13 @@ import ScanQRPage from "./pages/ScanQRPage";
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import NotFound from './pages/NotFound';
 import RatingPage from "./pages/RatingPage";
+import { Analytics } from '@vercel/analytics/react';
+
 
 function App() {
   return (
     <Router>
+       <Analytics />
       <div className="app d-flex flex-column min-vh-100">
         <Navbar />
 

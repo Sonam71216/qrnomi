@@ -11,6 +11,7 @@ import Process from "../components/Process";
 import FAQSection from "../components/FAQSection";
 import FeatureSection from "../components/FeatureSection";
 import usePageMeta from "../hooks/usePageMeta";
+import { trackQrUsage } from "../utils/trackQrUsage";
 
 const typeMeta = {
   website: {
@@ -86,12 +87,6 @@ const initialFormData = {
   imageUrl: ""
 };
 
-const trackEvent = (name, params = {}) => {
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", name, params);
-  }
-};
-
 function CreateQRPage() {
   const [qrType, setQrType] = useState("website");
   const [formData, setFormData] = useState(initialFormData);
@@ -127,7 +122,7 @@ function CreateQRPage() {
     setError("");
     setGenerated(false);
     setQrValue("");
-    trackEvent("qr_type_selected", { qr_type: type });
+    trackQrUsage("type_selected", type, { source_route: "/create" });
   };
 
   const handleGenerate = () => {
@@ -148,7 +143,7 @@ function CreateQRPage() {
     setQrValue(content);
     setGenerated(true);
     setError("");
-    trackEvent("qr_generated", { qr_type: qrType, source_route: "/create" });
+    trackQrUsage("generated", qrType, { source_route: "/create" });
   };
 
   const handleClear = () => {
@@ -158,6 +153,7 @@ function CreateQRPage() {
     setGenerated(false);
     setQrType("website");
     setQrOptions({ ...defaultQrOptions });
+    trackQrUsage("cleared", qrType, { source_route: "/create" });
   };
 
   return (

@@ -16,27 +16,32 @@ import { trackQrUsage } from "../utils/trackQrUsage";
 const typeMeta = {
   website: {
     title: "Website QR Code Generator | QR Nomi",
-    description: "Create a free static URL QR code in seconds with custom colors and PNG/SVG export."
+    description:
+      "Create a free static URL QR code in seconds with custom colors and PNG/SVG export."
   },
   whatsapp: {
     title: "WhatsApp QR Code Generator | QR Nomi",
-    description: "Generate a WhatsApp QR code with auto-formatted country code and pre-filled message."
+    description:
+      "Generate a WhatsApp QR code with auto-formatted country code and pre-filled message."
   },
   location: {
     title: "Location QR Code Generator | QR Nomi",
-    description: "Create a location QR code using coordinates or a map link for easy navigation."
+    description:
+      "Create a location QR code using coordinates or a map link for easy navigation."
   },
   wifi: {
     title: "Wi-Fi QR Code Generator | QR Nomi",
-    description: "Generate a Wi-Fi QR code so guests can connect without typing passwords."
+    description:
+      "Generate a Wi-Fi QR code so guests can connect without typing passwords."
   },
   vcard: {
     title: "vCard QR Code Generator | QR Nomi",
-    description: "Create a digital business card QR code with contact details, company, and links."
+    description:
+      "Create a digital business card QR code with contact details, company, and links."
   }
 };
 
-const initialFormData = {
+const createInitialFormData = () => ({
   website: "",
   phone: "",
   email: "",
@@ -85,17 +90,23 @@ const initialFormData = {
   pdfUrl: "",
   imageFile: null,
   imageUrl: ""
-};
+});
+
+const cloneQrOptions = () =>
+  typeof structuredClone === "function"
+    ? structuredClone(defaultQrOptions)
+    : { ...defaultQrOptions };
 
 function CreateQRPage() {
   const [qrType, setQrType] = useState("website");
-  const [formData, setFormData] = useState(initialFormData);
+  const [formData, setFormData] = useState(createInitialFormData);
   const [qrValue, setQrValue] = useState("");
   const [error, setError] = useState("");
   const [generated, setGenerated] = useState(false);
-  const [qrOptions, setQrOptions] = useState(defaultQrOptions);
+  const [qrOptions, setQrOptions] = useState(cloneQrOptions);
 
-  const selectedType = qrTypes.find((item) => item.id === qrType);
+  const selectedType =
+    qrTypes.find((item) => item.id === qrType) || qrTypes[0];
 
   const activeMeta = typeMeta[qrType] || {
     title: `${selectedType?.label || "QR"} Code Generator | QR Nomi`,
@@ -114,7 +125,7 @@ function CreateQRPage() {
 
   const updateField = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    setError("");
+    if (error) setError("");
   };
 
   const handleTypeChange = (type) => {
@@ -147,13 +158,14 @@ function CreateQRPage() {
   };
 
   const handleClear = () => {
-    setFormData({ ...initialFormData });
+    const previousType = qrType;
+    setFormData(createInitialFormData());
     setQrValue("");
     setError("");
     setGenerated(false);
     setQrType("website");
-    setQrOptions({ ...defaultQrOptions });
-    trackQrUsage("cleared", qrType, { source_route: "/create" });
+    setQrOptions(cloneQrOptions());
+    trackQrUsage("cleared", previousType, { source_route: "/create" });
   };
 
   return (

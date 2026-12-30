@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://qrnomi.vercel.app/</loc>
+    <loc>https://qrnomi.com/</loc>
   </url>
   <url>
-    <loc>https://qrnomi.vercel.app/create</loc>
+    <loc>https://qrnomi.com/create</loc>
   </url>
   <url>
-    <loc>https://qrnomi.vercel.app/scanqr</loc>
+    <loc>https://qrnomi.com/scan</loc>
   </url>
   <url>
-    <loc>https://qrnomi.vercel.app/privacy-policy</loc>
+    <loc>https://qrnomi.com/privacy-policy</loc>
   </url>
 </urlset>
